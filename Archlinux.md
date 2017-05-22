@@ -620,6 +620,8 @@ cd
 
 ### Fonts
 
+`sudo pacman -Sy noto-fonts`
+
 `sudo pacman -Sy ttf-dejavu`
 
 `sudo pacman -Sy ttf-hack`
