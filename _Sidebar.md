@@ -1,5 +1,5 @@
 * Home
-* Getting Started
+* [Getting Started](https://github.com/Pheoxy/linux_install/wiki/Getting-Started)
   * Archlinux
      * Boot
        * BIOS
