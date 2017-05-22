@@ -1,0 +1,3 @@
+# Installs
+## Archlinux
+### Install
