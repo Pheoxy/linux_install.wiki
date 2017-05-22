@@ -1,15 +1,17 @@
 * [[Home|Home]]
 * [[Getting Started|Getting Started]]
   * [[Archlinux|Archlinux]]
-     * [[Boot|Archlinux#bios]]
-       * BIOS
-       * UEFI
-     * Preparation
-       * BIOS
-         * Partitioning
-       * UEFI
-         * Partitioning
-     * Base Install
-       * System
-       * Boot
-     * Security
+     * [[Boot|Archlinux#Boot]]
+       * [[BIOS|Archlinux#bios]]
+       * [[UEFI|Archlinux#uefi]]
+     * [[Install Preparation|Archlinux#install-preparation]]
+       * [[BIOS|Archlinux#bios-1]]
+         * [[Partitioning|Archlinux#partitioning]]
+           * [[Encryption|Archlinux#encryption]]
+       * [[UEFI|Archlinux#uefi-1]]
+         * [[Partitioning|Archlinux#partitioning-1]]
+           * [[Encryption|Archlinux#encryption-1]]
+     * [[Base Install|Archlinux#base-install]]
+       * [[System|Archlinux#system]]
+       * [[Boot|Archlinux#boot-1]]
+     * [[Security|Archlinux#security]]
