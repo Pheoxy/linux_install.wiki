@@ -1,7 +1,7 @@
 * Home
 * Getting Started
   * Archlinux
-   * Boot
-    * BIOS
-    * UEFI
-   * Preparation
+     * Boot
+     * BIOS
+     * UEFI
+     * Preparation
