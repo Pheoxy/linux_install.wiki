@@ -1,3 +1,2 @@
-### Installs
-Archlinux
-* Boot
+* Home
+ * Archlinux
