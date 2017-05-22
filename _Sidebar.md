@@ -5,6 +5,8 @@
        * [[BIOS|Archlinux#bios]]
        * [[UEFI|Archlinux#uefi]]
      * [[Install Preparation|Archlinux#install-preparation]]
+       * [[SSH Setup|Archlinux#ssh-setup]]
+       * [[Timezone Setup|Archlinux#timezone-setup]]
        * [[BIOS|Archlinux#bios-1]]
          * [[Partitioning|Archlinux#partitioning]]
            * [[Encryption|Archlinux#encryption]]
