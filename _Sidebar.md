@@ -12,4 +12,6 @@
      * [[Install Base|Archlinux#install-base]]
        * [[System|Archlinux#system]]
        * [[Boot|Archlinux#boot-1]]
+         * [[BIOS|Archlinux#bios]]
+         * [[UEFI|Archlinux#uefi]]
      * [[Security|Archlinux#security]]

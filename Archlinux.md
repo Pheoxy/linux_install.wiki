@@ -211,7 +211,176 @@ Now we need to mount them:
 
 # Install Base
 ## System
+### Select update servers
+First we need to edit the mirrorlist to the closest location to get better update speeds:
+
+`rm /etc/pacman.d/mirrorlist`
+
+https://www.archlinux.org/mirrorlist/
+
+Copy and paste the generated file and uncomment the servers:
+
+`nano /etc/pacman.d/mirrorlist`
+
+### Install base system
+`pacstrap -i /mnt base base-devel openssh`
+
+Generate the fstab so we can install a boot loader:
+
+`genfstab -U /mnt >> /mnt/etc/fstab`
+
+Check it in case of errors:
+
+`nano /mnt/etc/fstab`
+
+Install `intel-ucode` if you have a Intel CPU:
+
+`pacstrap -i /mnt intel-ucode`
+
+### CHROOT to finish the install
+We need to chroot into the installed system:
+
+`arch-chroot /mnt`
+
+### Set timezone and language
+We need to set the timezone again for the installed system now:
+
+`ln -sf /usr/share/zoneinfo/Australia/Perth /etc/localtime`
+
+Run the hardware clock to set time:
+
+`hwclock --systohc`
+
+Set the localizations:
+
+`nano /etc/locale.gen`
+
+Uncomment `en_AU.UTF-8 UTF-8`
+
+`nano /etc/locale.conf`
+
+type in `LANG=en_AU.UTF-8`
+
+`locale-gen`
+
+### Hostname
+Create the Hostname for the system:
+
+`nano /etc/hostname`
+
+type in `pheoxy-desktop`
+
+`nano /etc/hosts` 
+
+And add your hostname:
+
+`127.0.0.1	pheoxy-desktop.localdomain	pheoxy-desktop`
+
+For example:
+
+```
+#
+# /etc/hosts: static lookup table for host names
+#
+
+#<ip-address>   <hostname.domain.org>   <hostname>
+127.0.0.1       localhost.localdomain   localhost
+::1             localhost.localdomain   localhost
+127.0.0.1       pheoxy-desktop.localdomain      pheoxy-desktop
+
+# End of file
+```
+
+### Create Swap
+Create `SWAP` file:
+
+`dd if=/dev/zero of=/swapfile bs=1M count=1024`
+
+`chmod 600 /swapfile`
+
+`mkswap /swapfile`
+
+`nano /etc/fstab`
+
+Add this to the bottom:
+
+`/swapfile none swap defaults 0 0`
+
+### Setup Network Settings
+Choose NetworkManager if using wifi.
+
+#### Broadcom Wifi Card
+If using broadcom drivers:
+
+`sudo pacman -Sy broadcom-wl-dkms`
+
+In case on reboot later still no network you may need to blacklist other broadcom drivers, you can check by:
+
+`lspci -k`
+
+If your Wireless Card has:
+
+`Kernel modules: bcma`
+
+You need to blacklist these if using broadcom drivers:
+
+`sudo nano /etc/modprobe.d/blacklist.conf`
+
+```
+blacklist ssb
+blacklist bcma
+blacklist b43
+blacklist brcmsmac
+```
+
+Reboot and check again:
+
+`lspci -k`
+
+It should now show and wireless will now be working:
+
+```
+Kernel driver in use: wl
+Kernel modules: bcma, wl`
+```
+
+#### NetworkManager (WiFi)
+First install it.
+
+`sudo pacman -Sy networkmanager wpa_supplicant`
+
+Then enable the service:
+
+`sudo systemctl enable NetworkManager.service`
+
+#### systemd-network (No WiFi)
+Find ethernet interface name:
+
+`ls /sys/class/net`
+
+Network Configuration:
+
+`nano /etc/systemd/network/50-wired.network`
+
+Paste or type in:
+
+```
+[Match]
+Name=eno1
+
+[Network]
+DHCP=ipv4
+```
+
+Enable network services:
+
+`systemctl enable systemd-networkd.service`
+
+`systemctl enable systemd-resolved.service`
+
 ## Boot
+### BIOS
+### UEFI
 
 # Security
 ## Root
