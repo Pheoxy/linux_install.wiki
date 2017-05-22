@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * [[Getting Started|Getting Started]]
-  * Archlinux
+  * [[Archlinux|Archlinux]]
      * Boot
        * BIOS
        * UEFI
