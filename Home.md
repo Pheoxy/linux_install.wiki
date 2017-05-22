@@ -1,1 +1,1 @@
-# Pheoxy's Linux Install Cheatsheet
+# Linux Install Cheatsheet
