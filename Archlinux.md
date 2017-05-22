@@ -223,7 +223,9 @@ Copy and paste the generated file and uncomment the servers:
 `nano /etc/pacman.d/mirrorlist`
 
 ### Install base system
-`pacstrap -i /mnt base base-devel openssh`
+If you have a Intel CPU add `intel-ucode` to the end:
+
+`pacstrap /mnt base base-devel openssh`
 
 Generate the fstab so we can install a boot loader:
 
@@ -235,7 +237,7 @@ Check it in case of errors:
 
 Install `intel-ucode` if you have a Intel CPU:
 
-`pacstrap -i /mnt intel-ucode`
+`pacstrap /mnt intel-ucode`
 
 ### CHROOT to finish the install
 We need to chroot into the installed system:
@@ -312,7 +314,7 @@ Choose NetworkManager if using wifi.
 #### Broadcom Wifi Card
 If using broadcom drivers:
 
-`sudo pacman -Sy broadcom-wl-dkms`
+`pacman -Sy broadcom-wl-dkms`
 
 In case on reboot later still no network you may need to blacklist other broadcom drivers, you can check by:
 
@@ -324,7 +326,7 @@ If your Wireless Card has:
 
 You need to blacklist these if using broadcom drivers:
 
-`sudo nano /etc/modprobe.d/blacklist.conf`
+`nano /etc/modprobe.d/blacklist.conf`
 
 ```
 blacklist ssb
@@ -347,11 +349,11 @@ Kernel modules: bcma, wl`
 #### NetworkManager (WiFi)
 First install it.
 
-`sudo pacman -Sy networkmanager wpa_supplicant`
+`pacman -Sy networkmanager wpa_supplicant`
 
 Then enable the service:
 
-`sudo systemctl enable NetworkManager.service`
+`systemctl enable NetworkManager.service`
 
 #### systemd-network (No WiFi)
 Find ethernet interface name:
@@ -360,7 +362,7 @@ Find ethernet interface name:
 
 Network Configuration:
 
-`nano /etc/systemd/network/50-wired.network`
+`/etc/systemd/network/50-wired.network`
 
 Paste or type in:
 
@@ -406,6 +408,8 @@ Find PARTUUID for `root`|`/` boot entry:
 `blkid -s PARTUUID -o value /dev/sda2`
 
 Make a template, add `intel-ucode` for microcode updates if you have a intel CPU and add root PARTUUID:
+
+`nano /boot/loader/entries/arch.conf`
 
 ```
 title          Arch Linux
