@@ -2,6 +2,6 @@
 * Getting Started
   * Archlinux
      * Boot
-     * BIOS
-     * UEFI
+       * BIOS
+       * UEFI
      * Preparation
