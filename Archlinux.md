@@ -51,6 +51,7 @@ First we need to check where connected to the internet:
 
 `ping -c 3 archlinux.org`
 
+## Timezone Setup
 We also have to check the clock is set to your timezones time so update servers don't get confused:
 
 To update the time:
