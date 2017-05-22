@@ -33,7 +33,7 @@ Type:
 ### Partitioning
 #### Encryption
 
-# Base Install
+# Install Base
 ## System
 ## Boot
 

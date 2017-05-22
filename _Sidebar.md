@@ -11,7 +11,7 @@
        * [[UEFI|Archlinux#uefi-1]]
          * [[Partitioning|Archlinux#partitioning-1]]
            * [[Encryption|Archlinux#encryption-1]]
-     * [[Base Install|Archlinux#base-install]]
+     * [[Install Base|Archlinux#base-install]]
        * [[System|Archlinux#system]]
        * [[Boot|Archlinux#boot-1]]
      * [[Security|Archlinux#security]]
