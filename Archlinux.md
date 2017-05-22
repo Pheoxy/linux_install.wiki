@@ -454,12 +454,197 @@ Give user sudo permissions for updates and to install software:
 uncomment `%wheel ALL=(ALL) ALL`
 
 ## Firewall
+Needs finishing...
+
+You can now reboot.
+
+`exit`
+
+`poweroff`
+
+Remove USB Install Device and power back on.
 
 # GUI
+First we need `xorg` and our video drivers working properly so xorg will pick them up.
+
+## Xorg Install
+Install xorg:
+
+`sudo pacman -Sy xorg xorg-xinit xorg-xrandr`
+
+## Video Drivers
+### ATI Driver Config
+This for ATI GPU;s.
+
+`sudo pacman -Sy xf86-video-ati mesa mesa-vdpau libva-mesa-driver libva-vdpau-driver`
+
+`sudo nano /etc/mkinitcpio.conf`
+
+`MODULES="radeon"`
+
+`sudo mkinitcpio -p linux`
+
+`sudo nano /etc/X11/xorg.conf.d/20-radeon.conf`
+
+```
+Section "Device"
+	Identifier  "Radeon"
+	Driver "radeon"
+	Option "AccelMethod" "glamor"
+        Option "DRI" "3"
+        Option "TearFree" "on"
+        Option "ColorTiling" "on"
+        Option "ColorTiling2D" "on"
+EndSection
+```
+
+Now we need to find Monitor name and availble resolutions:
+
+`xrandr`
+
+`sudo nano /etc/X11/xorg.conf.d/10-monitor.conf`
+
+```
+Section "Monitor"
+    Identifier             "Monitor0"
+EndSection
+
+Section "Device"
+    Identifier             "Device0"
+    Driver                 "radeon"
+EndSection
+
+Section "Screen"
+    Identifier             "Screen0"
+    Device                 "Device0"
+    Monitor                "Monitor0"
+    DefaultDepth           24
+    SubSection             "Display"
+        Depth              16
+        Modes              "1366x768_60.00"
+    EndSubSection
+EndSection
+```
+
+Reboot again to check it works.
+
+`sudo reboot`
+
 ## Display Manager
+You do not need a Display Manager, but it looks nice if your using KDE, XFCE, GNOME etc.
+
+If not make sure to install your desktop enviroment first and then do this:
+
+`sudo nano ~/.xserverrc`
+
+```
+#!/bin/sh
+
+exec /usr/bin/Xorg -nolisten tcp "$@" vt$XDG_VTNR
+```
+
+`sudo chown pheoxy:pheoxy ~/.xserverrc`
+
+`sudo nano ~/.bash_profile`
+
+```
+if [ -z "$DISPLAY" ] && [ -n "$XDG_VTNR" ] && [ "$XDG_VTNR" -eq 1 ]; then
+  exec startx
+fi
+```
+
+`sudo cp /etc/X11/xinit/xinitrc ~/.xinitrc`
+
+`sudo chown pheoxy:pheoxy ~/.xinitrc`
+
+`sudo nano ~/.xinitrc`
+
+Comment out:
+
+```
+#twm &
+#xclock -geometry 50x50-1+1 &
+#xterm -geometry 80x50+494+51 &
+#xterm -geometry 80x20+494-0 &
+#exec xterm -geometry 80x66+0+0 -name login
+```
+
+And add your Desktop Enviroment to the bottom (i3 example):
+
+```
+exec i3
+```
+
 ### LightDM
 ### SDDM
 ## Desktop Enviroment
 ### i3
+It's also recommended to install a terminal manager otherwise you will have to use "CTRL+ALT+2" to install one later:
+
+`sudo pacman -Sy i3 d-menu`
+
+Reboot, select i3 and login to check if it started i3 Desktop Enviroment.
 
 # Additonal Software
+### Set bashrc
+Just some color for less confusion:
+
+`nano ~/.bashrc`
+
+```
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+PS1='\[\033[38;5;10m\]\u@\h\[$(tput sgr0)\]\[\033[38;5;15m\]:[\W]: \\$ \[$(tput sgr0)\]'
+```
+
+### Yaourt
+
+`sudo pacman -Sy git`
+
+```
+git clone https://aur.archlinux.org/package-query.git
+cd package-query
+makepkg -si
+cd ..
+git clone https://aur.archlinux.org/yaourt.git
+cd yaourt
+makepkg -si
+cd
+```
+
+### Fonts
+
+`sudo pacman -Sy ttf-dejavu`
+
+`sudo pacman -Sy ttf-hack`
+
+### Terminal:
+urxvt terminal:
+
+`sudo pacman -Sy rxvt`
+
+### Startmenu:
+
+`sudo pacman -Sy d-menu`
+
+Monitor Configuration:
+
+`sudo pacman -Sy arandr`
+
+### Appearance
+#### i3 Appearance
+First we want to install the config software
+
+`sudo pacman -Sy lxappearance qt4`
+
+Icons:
+
+`sudo pacman -Sy arc-icon-theme`
+
+`sudo pacman -Sy elementary-icon-theme`
