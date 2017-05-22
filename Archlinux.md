@@ -380,11 +380,75 @@ Enable network services:
 
 ## Boot
 ### BIOS
+First we need to install `grub`:
+
+`pacman -Sy grub`
+
+Tell grub what hard drive to install to:
+
+`grub-install --target=i386-pc /dev/sda`
+
+Generate the main configuration file:
+
+`grub-mkconfig -o /boot/grub/grub.cfg`
+
 ### UEFI
+Use systemd-boot so we don't have to install any extra packages and verify EFI varibles are working:
+
+`ls /sys/firmware/efi/efivars`
+
+Set /boot partition so bootloader knows:
+
+`bootctl --path=/boot install`
+
+Find PARTUUID for `root`|`/` boot entry:
+
+`blkid -s PARTUUID -o value /dev/sda2`
+
+Make a template, add `intel-ucode` for microcode updates if you have a intel CPU and add root PARTUUID:
+
+```
+title          Arch Linux
+linux          /vmlinuz-linux
+initrd         /initramfs-linux.img /intel-ucode.img
+options        root=PARTUUID=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXX rw quiet
+```
+
+Paste or type above template
+
+`bootctl update`
+
+Edit boot loader:
+
+`nano /boot/loader/loader.conf`
+
+`Paste or Type below lines`
+
+`default  arch`
+
+`editor   0`
 
 # Security
 ## Root
+Give `root` user a password for security and accidents:
+
+`passwd`
+
 ## User
+Make a user for yourself:
+
+`useradd -m -G wheel -s /bin/bash pheoxy`
+
+Create a password for your user:
+
+`passwd pheoxy`
+
+Give user sudo permissions for updates and to install software:
+
+`EDITOR=nano visudo`
+
+uncomment `%wheel ALL=(ALL) ALL`
+
 ## Firewall
 
 # GUI
